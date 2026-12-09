@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I HAVE CPU MATEOO | POS</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><div class="brand"><div class="logo">CPU</div><div><h1>I HAVE CPU MATEOO</h1><small>COMPUTER STORE • POS SYSTEM</small></div></div></header>
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><small>จำนวนสินค้า</small><strong id="statProducts">0</strong></div>
+    <div class="stat"><small>สินค้าคงเหลือรวม</small><strong id="statStock">0</strong></div>
+    <div class="stat"><small>คำสั่งซื้อ</small><strong id="statOrders">0</strong></div>
+  </div>
+  <nav>
+    <button class="tab active" data-tab="shop">หน้าร้าน</button>
+    <button class="tab" data-tab="admin">ระบบหลังบ้าน</button>
+    <button class="tab" data-tab="orders">คำสั่งซื้อ</button>
+  </nav>
+  <section id="shop">
+    <h2>สินค้าแนะนำ <span class="pill">ONLINE STORE</span></h2>
+    <div class="grid" id="productGrid"></div>
+    <div class="panel">
+      <h2>🛒 ตะกร้าสินค้า</h2><div id="cartItems" class="muted">ยังไม่มีสินค้าในตะกร้า</div>
+      <div class="row"><b>ยอดรวม</b><span class="total" id="cartTotal">฿0</span></div>
+      <div class="formgrid">
+        <div><label for="customer">ชื่อลูกค้า</label><input id="customer" placeholder="กรอกชื่อลูกค้า"></div>
+        <div><label for="payment">วิธีชำระเงิน</label><select id="payment"><option>โอนเงินผ่านธนาคาร</option><option>PromptPay / QR Code</option><option>เงินสด</option><option>เก็บเงินปลายทาง</option></select></div>
+      </div>
+      <button class="primary" id="checkout">ยืนยันคำสั่งซื้อ</button>
+      <p class="muted" style="font-size:12px">หมายเหตุ: เป็นระบบจำลอง ยังไม่เชื่อมต่อรับชำระเงินจริง</p>
+    </div>
+  </section>
+  <section id="admin" class="hidden">
+    <h2>ระบบหลังบ้าน / ADMIN</h2>
+    <div class="panel">
+      <h3>เติมสินค้าเข้าสต็อก</h3>
+      <label for="restockProduct">เลือกสินค้า</label><select id="restockProduct"></select>
+      <label for="restockQty">จำนวนที่ต้องการเติม</label><input id="restockQty" type="number" min="1" value="5">
+      <button class="primary" id="restockBtn">เติมสินค้า</button>
+    </div>
+    <div class="panel">
+      <h3>เพิ่มสินค้าใหม่</h3>
+      <div class="formgrid">
+        <div><label for="newName">ชื่อสินค้า</label><input id="newName" placeholder="เช่น Mainboard"></div>
+        <div><label for="newPrice">ราคาขาย (บาท)</label><input id="newPrice" type="number" min="1" placeholder="ราคา"></div>
+        <div><label for="newStock">จำนวนเริ่มต้น</label><input id="newStock" type="number" min="0" value="5"></div>
+        <div><label for="newImage">ลิงก์รูปสินค้า (ถ้ามี)</label><input id="newImage" placeholder="https://..."></div>
+      </div>
+      <button class="primary" id="addProduct">บันทึกสินค้าใหม่</button>
+    </div>
+    <div class="panel"><h3>จัดการคลังสินค้า</h3><div id="inventory"></div></div>
+  </section>
+  <section id="orders" class="hidden"><h2>รายการคำสั่งซื้อ</h2><div id="orderList"></div></section>
+</main>
+<footer>I HAVE CPU MATEOO · COMPUTER · GAMING · TECHNOLOGY</footer>
+<script src="app.js" defer></script>
+</body></html>
